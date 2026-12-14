@@ -2,6 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
+  <link rel="stylesheet" href="assets/scene-store.css" />
+  <script defer src="assets/scene-schema.js"></script>
+  <script defer src="assets/scene-store.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>橘子团子树 · Orange Dango Tree</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -5448,7 +5451,7 @@
 
       function loadUserCards() {
         try {
-          const raw = localStorage.getItem('mochi_tree_cards_v2');
+          const raw = localStorage.getItem('orange_dango_cards_v1') || localStorage.getItem('mochi_tree_cards_v2');
           if (!raw) return [];
           const arr = JSON.parse(raw);
           return Array.isArray(arr) ? arr.slice(0, 10) : [];
@@ -5460,7 +5463,7 @@
       function saveUserCards() {
         try {
           const custom = greetingCards3D.map((g) => g.data).filter((d) => d.userCreated);
-          localStorage.setItem('mochi_tree_cards_v2', JSON.stringify(custom));
+          localStorage.setItem('orange_dango_cards_v1', JSON.stringify(custom));
         } catch (_) {}
       }
 
@@ -6767,6 +6770,7 @@
               tex.encoding = THREE.sRGBEncoding;
               const card = photoCards[nextUploadSlot % photoCards.length];
               nextUploadSlot += 1;
+              card.savedPhoto = cvs.toDataURL('image/jpeg', 0.80);
               card.photoMat.map = tex;
               card.photoMat.needsUpdate = true;
               if (idx === 0) {
@@ -9881,6 +9885,111 @@
         updateIntroAndBlessingStage(dt, elapsed);
         updateFogMirrorStage(dt);
       }
+
+      function captureOrangeScene() {
+        const settings = {};
+        for (const key of ['spatialMode', 'nailongPose', 'glazeEdition', 'bounciness',
+          'wiggleTempo', 'swayFlexibility', 'shimmerIntensity', 'lensIdx', 'auroraIdx',
+          'weatherMode', 'snowGlobeEnabled', 'gatherActive', 'sitPovActive',
+          'sitLookYaw', 'sitLookPitch', 'targetPitchOffset', 'yawTarget']) {
+          settings[key] = state[key];
+        }
+        settings.lensDistances = CAMERA_LENSES.map(lens => lens.dist);
+        return {
+          version: 1, savedAt: new Date().toISOString(), language: currentLang, settings,
+          items: mochiItems.map(m => ({
+            hNorm: m.hNorm, theta: m.theta, baseScale: m.baseScale,
+            wavePhase: m.wavePhase, spinAngle: m.spinTarget
+          })),
+          cards: greetingCards3D.filter(g => g.data.userCreated).map(g => ({ ...g.data })),
+          photos: photoCards.map((card, slot) => card.savedPhoto
+            ? { slot, data: card.savedPhoto } : null).filter(Boolean)
+        };
+      }
+
+      async function restoreOrangeScene(snapshot) {
+        // Decode photos before changing the scene so a damaged photo cannot leave a partial restore.
+        const photos = await Promise.all(snapshot.photos.map(async photo => {
+          const image = new Image();
+          image.src = photo.data;
+          await image.decode();
+          const texture = new THREE.Texture(image);
+          texture.encoding = THREE.sRGBEncoding;
+          texture.needsUpdate = true;
+          return { ...photo, texture };
+        }));
+        mochiItems.forEach(item => {
+          treeGroup.remove(item.anchor);
+          item.rig.shaderMat.dispose();
+          item.rig.aura.material.dispose();
+          if (item.mirrorSprite) {
+            mirrorGroup.remove(item.mirrorSprite);
+            item.mirrorSprite.material.dispose();
+          }
+        });
+        mochiItems.length = 0;
+        mochiHitMeshes.length = 0;
+        snapshot.items.forEach(spec => {
+          const item = spawnMochiOrnament(spec);
+          item.wavePhase = spec.wavePhase;
+          item.spinAngle = spec.spinAngle;
+          item.spinTarget = spec.spinAngle;
+        });
+        const { lensDistances, ...settings } = snapshot.settings;
+        Object.assign(state, settings);
+        lensDistances.forEach((dist, index) => { CAMERA_LENSES[index].dist = dist; });
+        state.yaw = state.yawTarget;
+        state.pitchOffset = state.targetPitchOffset;
+        state.yawVel = state.yawSpringVel = state.pitchVel = 0;
+        for (const [mode, key] of [['heart', 'heartBlend'], ['scatter', 'scatterBlend'],
+          ['nebula', 'nebulaBlend'], ['vortex', 'vortexBlend']]) {
+          state[key] = state.spatialMode === mode ? 1 : 0;
+        }
+        state.gatherBlend = state.gatherActive ? 1 : 0;
+        applyHautePalette(state.auroraIdx);
+        updateMochiTurntableAtlas(0, 0, 0, state.mood, state.glazeEdition, true);
+        document.querySelectorAll('.glaze-pebble').forEach(button =>
+          button.classList.toggle('selected', button.dataset.glaze === state.glazeEdition));
+        document.querySelectorAll('.cam-lens-btn').forEach(button =>
+          button.classList.toggle('active', Number(button.dataset.lens) === state.lensIdx));
+        document.querySelectorAll('.weather-btn').forEach(button =>
+          button.classList.toggle('active', Number(button.dataset.weather) === state.weatherMode));
+        snowMat.color.setHex([0xffffff, 0xf8ce46, 0x65c47b, 0xd9eeff][state.weatherMode]);
+        snowMat.size = state.weatherMode === 3 ? 0.19 : 0.13;
+        snowGlobeBtn.classList.toggle('active', state.snowGlobeEnabled);
+        snowGlobeMesh.visible = state.snowGlobeEnabled;
+        for (const [id, key] of [['bouncinessSlider', 'bounciness'], ['wiggleSlider', 'wiggleTempo'],
+          ['shimmerSlider', 'shimmerIntensity'], ['swaySlider', 'swayFlexibility']]) {
+          document.getElementById(id).value = String(Math.round(state[key] * 100));
+        }
+        updateRheologyWaveSVG();
+        foliageUniforms.uShimmer.value = state.shimmerIntensity;
+        greetingCards3D.forEach(card => treeGroup.remove(card.anchor));
+        greetingCards3D.length = 0;
+        greetingCardHits.length = 0;
+        CARD_TEMPLATES.forEach(tpl => create3DHangingGreetingCard({ ...tpl }));
+        snapshot.cards.forEach(card => create3DHangingGreetingCard({ ...card, userCreated: true }));
+        saveUserCards();
+        photos.forEach(photo => {
+          const card = photoCards[photo.slot];
+          card.savedPhoto = photo.data;
+          card.photoMat.map = photo.texture;
+          card.photoMat.needsUpdate = true;
+        });
+        nextUploadSlot = photos.length;
+        applyAppLanguage(snapshot.language);
+        syncNavigationUI();
+        introCeremony.phase = 'tree';
+        introCardCurtainEl.classList.add('hidden');
+        blessingInterludeEl.classList.remove('active', 'exiting');
+        revealMochiChromeUI();
+        state.camDistCur = CAMERA_LENSES[state.lensIdx].dist;
+      }
+
+      window.orangeSceneRuntime = {
+        capture: captureOrangeScene, restore: restoreOrangeScene,
+        isReady: () => introCeremony.phase === 'tree' && !state.draggedMochi && !state.isDraggingScene
+      };
 
       animate();
       setTimeout(pulseAura, 350);

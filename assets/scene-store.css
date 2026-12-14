@@ -1,0 +1,15 @@
+#sceneSave { position: fixed; top: 88px; left: clamp(12px, 2.2vw, 26px); z-index: 38; color: #f7f2e8; font-family: inherit; font-size: 12px; line-height: 1.6; }
+body.intro-ui-hidden #sceneSave { visibility: hidden; }
+#sceneSave button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+#sceneSaveToggle { min-height: 44px; padding: 8px 16px; border: 1px solid #e6cfa355; border-radius: 14px; background: #0d1416e8; backdrop-filter: blur(16px); }
+#sceneSavePanel { box-sizing: border-box; width: min(290px, calc(100vw - 24px)); padding: 16px; margin-top: 8px; border: 1px solid #e6cfa344; border-radius: 18px; background: #0c1319f5; box-shadow: 0 12px 40px #0008; max-height: calc(100dvh - 190px); overflow: auto; }
+#sceneSavePanel[hidden] { display: none; }
+#sceneSavePanel button, #sceneSavePanel a { box-sizing: border-box; display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 9px 10px; border: 1px solid #e6cfa355; border-radius: 10px; background: #e6cfa310; text-align: center; color: inherit; text-decoration: none; }
+#sceneSavePanel p { margin: 0 0 8px; color: #ddd3c1; }
+#sceneSaveNotice { font-size: 11px; }
+#sceneSaveStatus { font-size: 12px; overflow-wrap: anywhere; }
+#sceneSavePanel button:disabled { opacity: .55; cursor: wait; }
+#sceneSavePanel button:focus-visible, #sceneSaveToggle:focus-visible { outline: 2px solid #e6cfa3; outline-offset: 3px; }
+#sceneSavePayload { box-sizing: border-box; width: 100%; height: 88px; margin-top: 8px; color: #f7f2e8; background: #131d21; border: 1px solid #e6cfa355; border-radius: 8px; font: 11px monospace; }
+#sceneSaveIssue[hidden], #sceneSavePayload[hidden] { display: none; }
+@media (max-width: 640px) { #sceneSave { left: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 102px); } }

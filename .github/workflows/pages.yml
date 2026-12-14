@@ -1,0 +1,75 @@
+name: 保存场景并发布网页
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: 场景存档正文（留空只发布网页）
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  save:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner &&
+       startsWith(github.event.issue.body, 'ORANGE_DANGO_SAVE_V1'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 校验并保存场景
+        if: github.event_name == 'issues' || github.event.inputs.snapshot != ''
+        run: node .github/scripts/save-scene.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+  deploy:
+    needs: save
+    runs-on: ubuntu-latest
+    concurrency:
+      group: orange-dango-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      issues: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: 发布
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: 完成保存请求
+        if: github.event_name == 'issues'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          node - <<'NODE'
+          const endpoint = 'https://api.github.com/repos/' + process.env.GITHUB_REPOSITORY
+            + '/issues/' + process.env.ISSUE_NUMBER;
+          fetch(endpoint, {
+            method: 'PATCH',
+            headers: { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+              Accept: 'application/vnd.github+json' },
+            body: JSON.stringify({ state: 'closed' })
+          }).then(response => {
+            if (!response.ok) throw new Error('Could not close save request');
+          }).catch(error => { console.error(error.message); process.exitCode = 1; });
+          NODE
