@@ -32,6 +32,9 @@
   let pendingAt = '';
   let checking = false;
   try { pendingAt = sessionStorage.getItem(key + '_pending') || ''; } catch (_) {}
+  const cloud = window.OrangeSceneCloud?.create({
+    runtime, schema, root, key, say, getRevision: () => revision, saveLocal: saveSafely
+  });
 
   function say(message, type = 'ready') {
     status.textContent = message;
@@ -47,7 +50,7 @@
   function persist() {
     if (!initialized || !runtime.isReady()) return null;
     const snapshot = schema.normalize(runtime.capture());
-    localStorage.setItem(key, JSON.stringify(snapshot));
+    localStorage.setItem(cloud?.localKey() || key, JSON.stringify(snapshot));
     lastContent = fingerprint(snapshot);
     say(language === 'en' ? 'Saved on this device.' : '已保存在这台设备，下次打开会自动恢复。');
     return snapshot;
@@ -55,7 +58,7 @@
   function saveSafely() {
     try { return persist(); }
     catch (error) {
-      say(language === 'en' ? 'Could not save locally. Please save to GitHub.' : '本机保存失败，请保存到 GitHub。' + error.message, 'error');
+      say(language === 'en' ? 'Could not save locally. Please save to cloud.' : '本机保存失败，请保存到云端。' + error.message, 'error');
       return null;
     }
   }
@@ -180,7 +183,7 @@
     localButton.textContent = language === 'en' ? 'Save on this device' : '保存到本机';
     githubButton.textContent = language === 'en' ? 'Save to GitHub' : '保存到 GitHub';
     issueLink.textContent = language === 'en' ? 'Open GitHub to submit save' : '打开 GitHub 提交保存';
-    root.querySelector('#sceneSaveNotice').textContent = language === 'en'
+    if (!cloud) root.querySelector('#sceneSaveNotice').textContent = language === 'en'
       ? 'This device remembers your scene. GitHub saves work across devices.'
       : '本机自动记住场景。保存到 GitHub 后，其他设备也能打开。';
   }
@@ -188,6 +191,7 @@
   translate();
 
   async function checkPublished() {
+    if (cloud) return;
     if (!pendingAt || checking || document.hidden || !navigator.onLine) return;
     checking = true;
     try {
@@ -206,6 +210,11 @@
   setInterval(checkPublished, 10000);
 
   async function initialize() {
+    if (cloud?.hasScene()) {
+      await cloud.restore();
+      finishInitialize();
+      return;
+    }
     let local;
     try {
       const stored = localStorage.getItem(key);
@@ -243,8 +252,12 @@
     } catch (_) {
       if (!local) say(language === 'en' ? 'Start playing. Changes save on this device.' : '开始游玩后会自动保存到这台设备。');
     }
+    finishInitialize();
+  }
+  function finishInitialize() {
     initialized = true;
     localButton.disabled = githubButton.disabled = false;
+    cloud?.ready();
     if (status.textContent === '正在读取存档…') say(language === 'en' ? 'Changes save automatically on this device.' : '游玩时会自动保存在这台设备。');
     // Photo decoding and dispenser bursts finish asynchronously after the tap event.
     setInterval(() => {

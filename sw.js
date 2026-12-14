@@ -1,7 +1,7 @@
 'use strict';
-const CACHE = 'orange-dango-tree-v1';
+const CACHE = 'orange-dango-tree-v2';
 const FILES = [
-  './', 'index.html', 'assets/scene-schema.js', 'assets/scene-store.js', 'assets/scene-store.css',
+  './', 'index.html', 'assets/scene-schema.js', 'assets/cloud-config.js', 'assets/scene-cloud.js', 'assets/scene-store.js', 'assets/scene-store.css',
   'data/latest.json', 'assets/characters/orange/front.webp', 'assets/characters/orange/side.webp',
   'assets/characters/orange/back.webp', 'assets/characters/orange/top.webp',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',

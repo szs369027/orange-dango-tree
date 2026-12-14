@@ -12,4 +12,9 @@ body.intro-ui-hidden #sceneSave { visibility: hidden; }
 #sceneSavePanel button:focus-visible, #sceneSaveToggle:focus-visible { outline: 2px solid #e6cfa3; outline-offset: 3px; }
 #sceneSavePayload { box-sizing: border-box; width: 100%; height: 88px; margin-top: 8px; color: #f7f2e8; background: #131d21; border: 1px solid #e6cfa355; border-radius: 8px; font: 11px monospace; }
 #sceneSaveIssue[hidden], #sceneSavePayload[hidden] { display: none; }
+#sceneSaveGithub[hidden], #sceneCloudLinkGroup[hidden] { display: none; }
+#sceneCloudLinkGroup { margin-top: 12px; }
+#sceneCloudLinkGroup label { display: block; margin-bottom: 5px; }
+#sceneCloudLink { box-sizing: border-box; width: 100%; min-height: 44px; padding: 8px; border: 1px solid #e6cfa355; border-radius: 8px; background: #131d21; color: #f7f2e8; font: 12px monospace; }
+#sceneCloudLink:focus-visible { outline: 2px solid #e6cfa3; outline-offset: 2px; }
 @media (max-width: 640px) { #sceneSave { left: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 102px); } }

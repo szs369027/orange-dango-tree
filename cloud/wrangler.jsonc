@@ -1,0 +1,28 @@
+{
+	"$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+	"name": "orange-dango-scenes",
+	"main": "worker.mjs",
+	"compatibility_date": "2026-12-14",
+	"workers_dev": true,
+	"vars": {
+		"ALLOWED_ORIGIN": "https://szs369027.github.io"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "orange-dango-scenes",
+			"migrations_dir": "migrations",
+			"database_id": "7da991fc-c155-47ef-9baa-098f0cca7c3b"
+		}
+	],
+	"ratelimits": [
+		{
+			"name": "SAVE_LIMITER",
+			"namespace_id": "14601",
+			"simple": {
+				"limit": 10,
+				"period": 60
+			}
+		}
+	]
+}
