@@ -12,7 +12,7 @@
       <p id="sceneSaveStatus" role="status" aria-live="polite">正在读取存档…</p>
       <button id="sceneSaveLocal" type="button" disabled>保存到本机</button>
       <button id="sceneSaveGithub" type="button" disabled>保存到 GitHub</button>
-      <p id="sceneSaveNotice">本机自动记住场景。保存到 GitHub 后，其他设备也能打开。公开仓库里的贺卡和照片会公开可见。</p>
+      <p id="sceneSaveNotice">本机自动记住场景。保存到 GitHub 后，其他设备也能打开。</p>
       <textarea id="sceneSavePayload" aria-label="复制此存档到 GitHub 正文" readonly hidden></textarea>
       <a id="sceneSaveIssue" target="_blank" rel="noopener noreferrer" hidden>打开 GitHub 提交保存</a>
     </section>`;
@@ -181,8 +181,8 @@
     githubButton.textContent = language === 'en' ? 'Save to GitHub' : '保存到 GitHub';
     issueLink.textContent = language === 'en' ? 'Open GitHub to submit save' : '打开 GitHub 提交保存';
     root.querySelector('#sceneSaveNotice').textContent = language === 'en'
-      ? 'This device remembers your scene. GitHub saves work across devices. Cards and photos in this public repository are publicly visible.'
-      : '本机自动记住场景。保存到 GitHub 后，其他设备也能打开。公开仓库里的贺卡和照片会公开可见。';
+      ? 'This device remembers your scene. GitHub saves work across devices.'
+      : '本机自动记住场景。保存到 GitHub 后，其他设备也能打开。';
   }
   new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   translate();
