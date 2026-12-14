@@ -1,1 +1,481 @@
-{"version":1,"snapshot":null}
+{
+  "version": 1,
+  "savedAt": "2026-12-14T09:34:16.003Z",
+  "language": "zh",
+  "settings": {
+    "spatialMode": "tree",
+    "nailongPose": "hang",
+    "glazeEdition": "classic",
+    "bounciness": 0.82,
+    "wiggleTempo": 0.72,
+    "swayFlexibility": 0.95,
+    "shimmerIntensity": 0.84,
+    "lensIdx": 0,
+    "auroraIdx": 0,
+    "weatherMode": 0,
+    "sitLookYaw": 0,
+    "sitLookPitch": 0.14,
+    "targetPitchOffset": 0,
+    "yawTarget": 0.02811,
+    "snowGlobeEnabled": false,
+    "gatherActive": false,
+    "sitPovActive": false,
+    "lensDistances": [
+      11,
+      8.6,
+      5.9
+    ]
+  },
+  "items": [
+    {
+      "hNorm": 0.08,
+      "theta": 0,
+      "baseScale": 1.24,
+      "wavePhase": 5.23768,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 0.41888,
+      "baseScale": 1.24,
+      "wavePhase": 5.19876,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 0.83776,
+      "baseScale": 1.24,
+      "wavePhase": 0.90037,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 1.25664,
+      "baseScale": 1.24,
+      "wavePhase": 3.52719,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 1.67552,
+      "baseScale": 1.24,
+      "wavePhase": 2.40458,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 2.0944,
+      "baseScale": 1.24,
+      "wavePhase": 2.82341,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 2.51327,
+      "baseScale": 1.24,
+      "wavePhase": 4.23315,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 2.93215,
+      "baseScale": 1.24,
+      "wavePhase": 2.26262,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 3.35103,
+      "baseScale": 1.24,
+      "wavePhase": 4.56187,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 3.76991,
+      "baseScale": 1.24,
+      "wavePhase": 3.69909,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 4.18879,
+      "baseScale": 1.24,
+      "wavePhase": 1.69205,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 4.60767,
+      "baseScale": 1.24,
+      "wavePhase": 3.82544,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 5.02655,
+      "baseScale": 1.24,
+      "wavePhase": 6.05679,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 5.44543,
+      "baseScale": 1.24,
+      "wavePhase": 6.25433,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.08,
+      "theta": 5.86431,
+      "baseScale": 1.24,
+      "wavePhase": 5.05035,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 0.24166,
+      "baseScale": 1.18,
+      "wavePhase": 5.43928,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 0.72498,
+      "baseScale": 1.18,
+      "wavePhase": 0.55063,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 1.2083,
+      "baseScale": 1.18,
+      "wavePhase": 1.32777,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 1.69163,
+      "baseScale": 1.18,
+      "wavePhase": 2.46066,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 2.17495,
+      "baseScale": 1.18,
+      "wavePhase": 0.94085,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 2.65827,
+      "baseScale": 1.18,
+      "wavePhase": 0.65024,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 3.14159,
+      "baseScale": 1.18,
+      "wavePhase": 3.03597,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 3.62491,
+      "baseScale": 1.18,
+      "wavePhase": 3.20142,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 4.10824,
+      "baseScale": 1.18,
+      "wavePhase": 0.13253,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 4.59156,
+      "baseScale": 1.18,
+      "wavePhase": 1.5589,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 5.07488,
+      "baseScale": 1.18,
+      "wavePhase": 0.56853,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 5.5582,
+      "baseScale": 1.18,
+      "wavePhase": 0.85394,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.205,
+      "theta": 6.04152,
+      "baseScale": 1.18,
+      "wavePhase": 1.15266,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 0,
+      "baseScale": 1.12,
+      "wavePhase": 3.55652,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 0.5712,
+      "baseScale": 1.12,
+      "wavePhase": 1.70494,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 1.1424,
+      "baseScale": 1.12,
+      "wavePhase": 1.7363,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 1.7136,
+      "baseScale": 1.12,
+      "wavePhase": 6.21642,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 2.28479,
+      "baseScale": 1.12,
+      "wavePhase": 5.10213,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 2.85599,
+      "baseScale": 1.12,
+      "wavePhase": 2.49836,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 3.42719,
+      "baseScale": 1.12,
+      "wavePhase": 1.98906,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 3.99839,
+      "baseScale": 1.12,
+      "wavePhase": 1.0608,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 4.56959,
+      "baseScale": 1.12,
+      "wavePhase": 5.75599,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 5.14079,
+      "baseScale": 1.12,
+      "wavePhase": 4.11748,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.335,
+      "theta": 5.71199,
+      "baseScale": 1.12,
+      "wavePhase": 5.31998,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 0.34907,
+      "baseScale": 1.06,
+      "wavePhase": 1.51168,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 1.0472,
+      "baseScale": 1.06,
+      "wavePhase": 4.67901,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 1.74533,
+      "baseScale": 1.06,
+      "wavePhase": 2.61503,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 2.44346,
+      "baseScale": 1.06,
+      "wavePhase": 1.57584,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 3.14159,
+      "baseScale": 1.06,
+      "wavePhase": 5.72369,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 3.83972,
+      "baseScale": 1.06,
+      "wavePhase": 3.41234,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 4.53786,
+      "baseScale": 1.06,
+      "wavePhase": 6.09707,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 5.23599,
+      "baseScale": 1.06,
+      "wavePhase": 3.42732,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.465,
+      "theta": 5.93412,
+      "baseScale": 1.06,
+      "wavePhase": 5.87136,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 0,
+      "baseScale": 1,
+      "wavePhase": 2.72257,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 0.8976,
+      "baseScale": 1,
+      "wavePhase": 4.14654,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 1.7952,
+      "baseScale": 1,
+      "wavePhase": 3.10514,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 2.69279,
+      "baseScale": 1,
+      "wavePhase": 5.59844,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 3.59039,
+      "baseScale": 1,
+      "wavePhase": 5.17486,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 4.48799,
+      "baseScale": 1,
+      "wavePhase": 0.46566,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.595,
+      "theta": 5.38559,
+      "baseScale": 1,
+      "wavePhase": 0.5468,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.72,
+      "theta": 0.62832,
+      "baseScale": 0.94,
+      "wavePhase": 3.09306,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.72,
+      "theta": 1.88496,
+      "baseScale": 0.94,
+      "wavePhase": 4.20598,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.72,
+      "theta": 3.14159,
+      "baseScale": 0.94,
+      "wavePhase": 1.05819,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.72,
+      "theta": 4.39823,
+      "baseScale": 0.94,
+      "wavePhase": 3.38831,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.72,
+      "theta": 5.65487,
+      "baseScale": 0.94,
+      "wavePhase": 5.85623,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.835,
+      "theta": 0,
+      "baseScale": 0.88,
+      "wavePhase": 2.82012,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.835,
+      "theta": 1.5708,
+      "baseScale": 0.88,
+      "wavePhase": 5.00121,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.835,
+      "theta": 3.14159,
+      "baseScale": 0.88,
+      "wavePhase": 5.19762,
+      "spinAngle": 0
+    },
+    {
+      "hNorm": 0.835,
+      "theta": 4.71239,
+      "baseScale": 0.88,
+      "wavePhase": 3.44775,
+      "spinAngle": 0
+    }
+  ],
+  "cards": [],
+  "photos": []
+}
