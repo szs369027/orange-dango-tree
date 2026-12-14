@@ -50,11 +50,17 @@ jobs:
           ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        id: artifact
         with:
           path: .
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: 发布
         id: deployment
-        uses: actions/deploy-pages@v4
+        timeout-minutes: 12
+        run: node .github/scripts/deploy-pages.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.artifact.outputs.artifact_id }}
       - name: 完成保存请求
         if: github.event_name == 'issues'
         env:
